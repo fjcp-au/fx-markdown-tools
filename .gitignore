@@ -1,0 +1,12 @@
+.coverage
+.venv/
+.pytest_cache/
+__pycache__/
+src/fx_markdown_tools/_version.py
+/tmp/
+/.microspace/mail/
+worktrees/
+**/*.agent/conversation/
+**/*.agent/shells.json*
+**/*.agent/stopped.json*
+**/*.agent/reminders.json*

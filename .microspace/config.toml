@@ -1,0 +1,39 @@
+#
+# This is the *microspace-level* config for *fx-microharness* (MICA) working on *fx-markdown-tools*
+#
+# Tier 3 of the config: it overrides the shipped defaults and your
+# $(user-config)/microspace.local.toml key by key, and its [toolbox] rules
+# run before theirs. $(microspace-config)/config.local.toml (tier 4,
+# gitignored) overrides it on this machine.
+#
+# [inference]
+# provider          = "<a provider's name>"      # this microspace's pick (a provider, or a shorthand of a provider and a model)
+# model             = "<one of its models>"      # ... and the model it runs (unset: the provider's default-model)
+# allowed-providers = ["<name>", "claude-code-opus"]  # unset: every provider is allowed
+format  = "fx-microspace-config"
+version = 2
+
+[toolbox]
+rules = [
+    # Allow read-write access to selected microspace-level files of MICA's
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/AGENTS.md"                    },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/AGENTS.local.md", missing="ok" },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/MEMORY.md",       missing="ok" },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/rules/"                       },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/skills/"                      },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/transfer/"                    },
+    { action = "allow", op = "files-*",     path = "$(microspace-config)/mail/",                 missing="ok" },
+
+    # Allow read-only access to the rest of the microspace-level files of MICA's
+    { action = "allow", op = "files-read",  path = "$(microspace-config)/" },
+    { action = "deny",  op = "files-write", path = "$(microspace-config)/" },
+
+    # Keep .git/ read-only: a writable hook would escape the sandbox
+    { action = "deny",  op = "files-write", path = "$/.git/", missing="ok" },
+
+    # Allow read-write access to the rest of the microspace
+    { action = "allow", op = "files-*",     path = "$/" },
+]
+
+[toolbox.env]
+TMPDIR = { path = "$/tmp/", override = "ok" }

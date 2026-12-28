@@ -1,0 +1,32 @@
+@page {
+    margin: 2rem;
+}
+
+body {
+    margin:      0 auto;
+    max-width:   750px;
+    padding:     0 1rem;
+    font-family: Helvetica;
+}
+
+table {
+    width:           100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border:     1px solid #ccc;
+    padding:    0.4rem 0.8rem;
+    text-align: left;
+}
+
+th {
+    background: #f0f0f0;
+}
+
+div.admonition {
+    border-left: 4px solid #ccc;
+    background:  #eee;
+    padding:     0.5rem 1rem;
+    margin:      1rem 0;
+}
